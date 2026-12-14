@@ -6,16 +6,20 @@ Sales enter orders, the warehouse picks and ships them, and the owner sees what 
 
 > Demo company: _Northbolt Supply_, a fastener and fixings wholesaler. All data is made up.
 
-![Dashboard](docs/screenshots/02-dashboard-owner.png)
+![Dashboard](docs/screenshots/dashboard-owner.png)
 
 ## Try it
+
+**Live demo: [vita-harahus.github.io/orderflow](https://vita-harahus.github.io/orderflow/)**. Pick a demo account on the sign-in page, no sign-up needed.
+
+Or run it locally:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173 and pick a demo account. No accounts, keys or servers needed: in demo mode the data lives in your browser, and **Reset demo** in the sidebar brings it back.
+Then open `http://localhost:5173` and pick a demo account. No accounts, keys or servers needed: in demo mode the data lives in your browser, and **Reset demo** in the sidebar brings it back.
 
 | Account                    | Role      | What they can do                                                |
 | -------------------------- | --------- | --------------------------------------------------------------- |
