@@ -1,47 +1,63 @@
-@import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0F1222;
-  --color-ink-2: #3A3F55;
-  --color-muted: #6B7089;
-  --color-faint: #9AA0B5;
-  --color-line: #E6E8EF;
-  --color-line-2: #EFF1F6;
-  --color-canvas: #F6F7FA;
-  --color-surface: #FFFFFF;
+  --color-ink: #0f1222;
+  --color-ink-2: #3a3f55;
+  --color-muted: #6b7089;
+  --color-faint: #9aa0b5;
+  --color-line: #e6e8ef;
+  --color-line-2: #eff1f6;
+  --color-canvas: #f6f7fa;
+  --color-surface: #ffffff;
 
-  --color-brand: #1F4BFF;
-  --color-brand-600: #1A3FDB;
-  --color-brand-50: #EEF2FF;
-  --color-brand-100: #DCE4FF;
+  --color-brand: #1f4bff;
+  --color-brand-600: #1a3fdb;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #dce4ff;
 
-  --color-st-new: #64748B;
-  --color-st-new-bg: #F1F5F9;
-  --color-st-confirmed: #1F4BFF;
-  --color-st-confirmed-bg: #EEF2FF;
-  --color-st-picking: #B45309;
-  --color-st-picking-bg: #FEF3E2;
-  --color-st-shipped: #7C3AED;
-  --color-st-shipped-bg: #F3EEFF;
+  --color-st-new: #64748b;
+  --color-st-new-bg: #f1f5f9;
+  --color-st-confirmed: #1f4bff;
+  --color-st-confirmed-bg: #eef2ff;
+  --color-st-picking: #b45309;
+  --color-st-picking-bg: #fef3e2;
+  --color-st-shipped: #7c3aed;
+  --color-st-shipped-bg: #f3eeff;
   --color-st-done: #047857;
-  --color-st-done-bg: #E7F7F0;
+  --color-st-done-bg: #e7f7f0;
 
-  --color-danger: #DC2626;
-  --color-danger-bg: #FEECEC;
+  --color-danger: #dc2626;
+  --color-danger-bg: #feecec;
 
   --shadow-card: 0 1px 2px rgba(15, 18, 34, 0.04), 0 1px 1px rgba(15, 18, 34, 0.02);
   --shadow-pop: 0 12px 32px -8px rgba(15, 18, 34, 0.18), 0 2px 6px rgba(15, 18, 34, 0.06);
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  body { @apply bg-canvas text-ink font-sans text-[14px] leading-[1.45]; font-feature-settings: "cv11", "ss01"; }
-  ::selection { background: var(--color-brand-100); }
-  *:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-[14px] leading-[1.45];
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: var(--color-brand-100);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
 }
 
-.num { font-variant-numeric: tabular-nums; }
-.scrollbar-thin { scrollbar-width: thin; scrollbar-color: #d5d8e2 transparent; }
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d5d8e2 transparent;
+}

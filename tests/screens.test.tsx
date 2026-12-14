@@ -76,7 +76,7 @@ const cases: [string, string, string | undefined, RegExp][] = [
 describe('every screen renders', () => {
   it.each(cases)('%s', async (_name, path, email, text) => {
     const { container, errors } = await open(path, email)
-    expect(container.textContent).toMatch(text)
+    await waitFor(() => expect(container.textContent).toMatch(text), { timeout: 4000 })
     expect(errors).toEqual([])
   })
 

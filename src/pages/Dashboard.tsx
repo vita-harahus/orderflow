@@ -30,7 +30,8 @@ import { Card, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Avatar } from '@/components/ui/misc'
 import { PageHeader } from '@/components/layout/AppShell'
-import { DueLabel, STATUS_STYLE, StatusBadge } from '@/components/order-bits'
+import { DueLabel, StatusBadge } from '@/components/order-bits'
+import { STATUS_STYLE } from '@/lib/status-style'
 
 function Kpi({
   label,
@@ -91,6 +92,7 @@ export default function Dashboard() {
   const { orders, byId } = useAppData()
   const me = useMe()
   const navigate = useNavigate()
+  const [now] = useState(() => new Date())
   const [events, setEvents] = useState<OrderEvent[]>([])
   const [summary, setSummary] = useState<string[] | null>(null)
   const [summarizing, setSummarizing] = useState(false)
@@ -100,7 +102,6 @@ export default function Dashboard() {
   }, [orders])
 
   const stats = useMemo(() => {
-    const now = new Date()
     const open = orders.filter((o) => o.status !== 'done')
     const late = open.filter(isOverdue)
     const weekStart = startOfWeek(now, { weekStartsOn: 1 })
@@ -141,7 +142,7 @@ export default function Dashboard() {
       }
     })
     return { open, late, doneThisWeek, booked, bookedPrev, weeks, pipeline }
-  }, [orders, events])
+  }, [orders, events, now])
 
   const maxPipe = Math.max(...stats.pipeline.map((p) => p.count), 1)
 
@@ -173,7 +174,7 @@ export default function Dashboard() {
     <>
       <PageHeader
         title={`Good to see you, ${me.full_name.split(' ')[0]}`}
-        description={`Here’s how orders are moving today, ${format(new Date(), 'EEEE, MMMM d')}.`}
+        description={`Here’s how orders are moving today, ${format(now, 'EEEE, MMMM d')}.`}
         actions={<Button onClick={() => navigate('/orders/new')}>New order</Button>}
       />
 

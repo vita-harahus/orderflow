@@ -60,7 +60,7 @@ export default function NewOrder() {
   const [tab, setTab] = useState(params.get('tab') === 'email' ? 'email' : 'manual')
 
   const [customerId, setCustomerId] = useState('')
-  const [due, setDue] = useState(format(addDays(new Date(), 7), 'yyyy-MM-dd'))
+  const [due, setDue] = useState(() => format(addDays(new Date(), 7), 'yyyy-MM-dd'))
   const [assignee, setAssignee] = useState(me.id)
   const [notes, setNotes] = useState('')
   const [lines, setLines] = useState<Line[]>([{ key: crypto.randomUUID(), product_id: '', qty: 100, price: 0 }])

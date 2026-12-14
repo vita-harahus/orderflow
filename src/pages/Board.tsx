@@ -9,7 +9,8 @@ import type { Order, OrderStatus } from '@/lib/types'
 import { cn, formatMoney, isOverdue, orderCode } from '@/lib/utils'
 import { Avatar } from '@/components/ui/misc'
 import { PageHeader } from '@/components/layout/AppShell'
-import { DueLabel, STATUS_STYLE } from '@/components/order-bits'
+import { DueLabel } from '@/components/order-bits'
+import { STATUS_STYLE } from '@/lib/status-style'
 
 export default function Board() {
   const me = useMe()
